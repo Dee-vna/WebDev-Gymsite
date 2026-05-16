@@ -1,0 +1,4325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KYNETIC — Women's Gym</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,200;9..40,300;9..40,400;9..40,500&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,500&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-rose-deepest: #1a0e0c;
+        --bg-rose-deep: #241210;
+        --bg-rose-dark: #2e1815;
+        --bg-rose-mid: #3a1f1a;
+        --bg-sand-dark: #271d10;
+        --bg-sand-mid: #332515;
+        --bg-elevated: #3f2520;
+
+        --rose-deep: #8c4a42;
+        --rose: #b06060;
+        --rose-mid: #c47870;
+        --rose-bright: #d4928a;
+        --rose-pale: #e8bdb8;
+        --rose-blush: #f0d5d0;
+
+        --sand-deep: #7a5c30;
+        --sand: #a07840;
+        --sand-mid: #b89060;
+        --sand-bright: #ccaa7a;
+        --sand-pale: #dfc9a8;
+
+        --punch: #d4928a;
+        --punch-hot: #e8a89e;
+        --punch-glow: rgba(212, 146, 138, 0.5);
+
+        --text-bright: #f5ebe6;
+        --text-body: #c9a89e;
+        --text-soft: #8a6058;
+        --text-muted: #5c3a30;
+
+        --border: rgba(196, 120, 112, 0.18);
+        --border-hot: rgba(196, 120, 112, 0.45);
+        --border-sand: rgba(184, 144, 96, 0.25);
+
+        --ff-display: "Cormorant Garamond", serif;
+        --ff-italic: "Fraunces", serif;
+        --ff-body: "DM Sans", sans-serif;
+        --ff-mono: "Share Tech Mono", monospace;
+        --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+        --max-w: 1240px;
+        --pad-x: clamp(20px, 5vw, 80px);
+        --pad-y: clamp(80px, 10vw, 160px);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--ff-body);
+        background: var(--bg-rose-deepest);
+        color: var(--text-body);
+        overflow-x: hidden;
+        cursor: none;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button {
+        cursor: none;
+        border: none;
+        background: none;
+        font-family: inherit;
+      }
+
+      /* =============================================
+   CUSTOM CURSOR — small rose circle (replaces diamond)
+   Tiny filled circle + subtle trailing ring
+============================================= */
+      .cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+      }
+      .cursor-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--rose-bright);
+        border-radius: 50%;
+        box-shadow:
+          0 0 8px rgba(212, 146, 138, 0.8),
+          0 0 18px rgba(212, 146, 138, 0.3);
+        transition:
+          transform 0.18s var(--ease-back),
+          background 0.2s,
+          box-shadow 0.2s,
+          width 0.2s,
+          height 0.2s;
+      }
+      .cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        width: 22px;
+        height: 22px;
+        border: 1px solid rgba(212, 146, 138, 0.35);
+        border-radius: 50%;
+        transition:
+          width 0.35s var(--ease-expo),
+          height 0.35s var(--ease-expo),
+          border-color 0.25s,
+          opacity 0.3s;
+      }
+      /* hover: dot grows slightly, ring expands */
+      body.cursor-hover .cursor-dot {
+        width: 9px;
+        height: 9px;
+        background: var(--sand-bright);
+        box-shadow:
+          0 0 12px rgba(204, 170, 122, 0.9),
+          0 0 26px rgba(204, 170, 122, 0.4);
+      }
+      body.cursor-hover .cursor-ring {
+        width: 36px;
+        height: 36px;
+        border-color: rgba(204, 170, 122, 0.4);
+      }
+      /* click flash */
+      body.cursor-click .cursor-dot {
+        transform: scale(2.2);
+        opacity: 0.5;
+      }
+
+      /* NOISE */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2000;
+        opacity: 0.045;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      /* SCROLLBAR */
+      ::-webkit-scrollbar {
+        width: 3px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-rose-deep);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(var(--rose-mid), var(--sand));
+      }
+
+      /* =============================================
+   UTILITY
+============================================= */
+      .container {
+        width: 100%;
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 0 var(--pad-x);
+      }
+
+      .label {
+        font-family: var(--ff-body);
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--text-soft);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .label::before {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: var(--rose-mid);
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--ff-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--bg-rose-deepest);
+        background: var(--rose-bright);
+        padding: 17px 38px;
+        position: relative;
+        overflow: hidden;
+        transition:
+          gap 0.3s,
+          transform 0.3s;
+        box-shadow:
+          0 4px 32px rgba(176, 96, 96, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--rose-pale);
+        transform: translateX(-101%);
+        transition: transform 0.45s var(--ease-expo);
+        z-index: 0;
+      }
+      .btn-primary span {
+        position: relative;
+        z-index: 1;
+      }
+      .btn-primary:hover::before {
+        transform: translateX(0);
+      }
+      .btn-primary:hover {
+        gap: 16px;
+        transform: translateY(-2px);
+      }
+
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--ff-body);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--text-body);
+        border-bottom: 1px solid var(--rose-deep);
+        padding-bottom: 4px;
+        transition:
+          color 0.3s,
+          gap 0.3s,
+          border-color 0.3s;
+      }
+      .btn-ghost:hover {
+        color: var(--rose-bright);
+        gap: 16px;
+        border-color: var(--rose-mid);
+      }
+
+      /* REVEAL */
+      .reveal {
+        opacity: 0;
+        transform: translateY(36px);
+        transition:
+          opacity 0.9s var(--ease-expo),
+          transform 0.9s var(--ease-expo);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-delay-1 {
+        transition-delay: 0.1s;
+      }
+      .reveal-delay-2 {
+        transition-delay: 0.22s;
+      }
+      .reveal-delay-3 {
+        transition-delay: 0.34s;
+      }
+
+      /* =============================================
+   NAV
+============================================= */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 900;
+        padding: 28px var(--pad-x);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition:
+          background 0.5s,
+          padding 0.4s,
+          box-shadow 0.4s;
+      }
+      nav.scrolled {
+        background: rgba(26, 14, 12, 0.94);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding-top: 18px;
+        padding-bottom: 18px;
+        box-shadow: 0 1px 0 var(--border);
+      }
+      .nav-logo {
+        font-family: var(--ff-display);
+        font-size: 1.65rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        color: var(--text-bright);
+      }
+      .nav-logo em {
+        font-style: italic;
+        color: var(--rose-bright);
+        text-shadow: 0 0 20px rgba(212, 146, 138, 0.4);
+      }
+      .nav-links {
+        display: flex;
+        gap: 40px;
+        list-style: none;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .nav-links a {
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-soft);
+        font-weight: 400;
+        position: relative;
+        padding-bottom: 2px;
+        transition: color 0.3s;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--rose-bright);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.4s var(--ease-expo);
+      }
+      .nav-links a:hover {
+        color: var(--rose-pale);
+      }
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .nav-cta {
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--bg-rose-deepest);
+        background: var(--rose-bright);
+        padding: 11px 26px;
+        font-weight: 600;
+        box-shadow: 0 0 20px rgba(176, 96, 96, 0.3);
+        transition:
+          background 0.3s,
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .nav-cta:hover {
+        background: var(--rose-pale);
+        transform: translateY(-1px);
+        box-shadow: 0 0 32px rgba(212, 146, 138, 0.45);
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        padding: 4px;
+        cursor: pointer;
+      }
+      .hamburger span {
+        display: block;
+        width: 22px;
+        height: 1.5px;
+        background: var(--text-body);
+        transition: 0.3s;
+      }
+
+      .mobile-nav {
+        position: fixed;
+        inset: 0;
+        z-index: 800;
+        background: var(--bg-rose-deepest);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        transform: translateX(100%);
+        transition: transform 0.6s var(--ease-expo);
+      }
+      .mobile-nav.open {
+        transform: translateX(0);
+      }
+      .mobile-nav a {
+        font-family: var(--ff-display);
+        font-size: 2.8rem;
+        font-weight: 300;
+        color: var(--text-bright);
+        transition: color 0.3s;
+      }
+      .mobile-nav a:hover {
+        color: var(--rose-bright);
+      }
+
+      /* =============================================
+   HERO
+============================================= */
+      #hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        position: relative;
+        overflow: hidden;
+        background: var(--bg-rose-deepest);
+      }
+
+      #hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          radial-gradient(
+            ellipse 55% 70% at 10% 60%,
+            rgba(140, 74, 66, 0.25) 0%,
+            transparent 65%
+          ),
+          radial-gradient(
+            ellipse 40% 50% at 75% 20%,
+            rgba(122, 92, 48, 0.15) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 30% 40% at 85% 80%,
+            rgba(140, 74, 66, 0.1) 0%,
+            transparent 55%
+          );
+      }
+
+      canvas#particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        display: block;
+      }
+
+      .hero-left {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 130px clamp(24px, 6vw, 100px) 80px;
+      }
+
+      .hero-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 32px;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.8s var(--ease-expo) 0.4s forwards;
+      }
+      .hero-eyebrow-pip {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--rose-bright);
+        box-shadow: 0 0 12px var(--punch-glow);
+        animation: pipPulse 2.5s ease-in-out infinite;
+      }
+      @keyframes pipPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          box-shadow: 0 0 8px var(--punch-glow);
+        }
+        50% {
+          transform: scale(2.2);
+          box-shadow: 0 0 20px var(--punch-glow);
+          opacity: 0.4;
+        }
+      }
+      .hero-eyebrow span {
+        font-size: 0.68rem;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--text-soft);
+      }
+
+      .hero-h1 {
+        font-family: var(--ff-display);
+        font-size: clamp(4rem, 8vw, 8.5rem);
+        font-weight: 300;
+        line-height: 0.92;
+        margin-bottom: 36px;
+        overflow: hidden;
+      }
+      .hero-h1 .line {
+        display: block;
+        opacity: 0;
+        transform: translateY(110%);
+        animation: slideUp 1.1s var(--ease-expo) forwards;
+      }
+      .hero-h1 .line:nth-child(1) {
+        animation-delay: 0.55s;
+        color: var(--text-bright);
+      }
+      .hero-h1 .line:nth-child(2) {
+        animation-delay: 0.72s;
+        color: var(--rose-bright);
+        text-shadow:
+          0 0 8px rgba(212, 146, 138, 0.95),
+          0 0 24px rgba(196, 120, 112, 0.7),
+          0 0 50px rgba(176, 96, 96, 0.45),
+          0 0 90px rgba(140, 74, 66, 0.2);
+      }
+      .hero-h1 .line:nth-child(3) {
+        animation-delay: 0.88s;
+        font-style: italic;
+        font-family: var(--ff-italic);
+        font-size: clamp(3rem, 6vw, 6.5rem);
+        color: var(--sand-bright);
+      }
+
+      @keyframes neonFlicker {
+        0% {
+          opacity: 1;
+          text-shadow:
+            0 0 8px rgba(212, 146, 138, 0.95),
+            0 0 24px rgba(196, 120, 112, 0.7),
+            0 0 50px rgba(176, 96, 96, 0.45),
+            0 0 90px rgba(140, 74, 66, 0.2);
+        }
+        2% {
+          opacity: 0.8;
+          text-shadow: none;
+          color: var(--rose-mid);
+        }
+        4% {
+          opacity: 1;
+          text-shadow:
+            0 0 8px rgba(212, 146, 138, 0.95),
+            0 0 24px rgba(196, 120, 112, 0.7),
+            0 0 50px rgba(176, 96, 96, 0.45);
+        }
+        6% {
+          opacity: 0.88;
+          text-shadow: 0 0 5px rgba(196, 120, 112, 0.5);
+        }
+        8% {
+          opacity: 1;
+          text-shadow:
+            0 0 8px rgba(212, 146, 138, 0.95),
+            0 0 24px rgba(196, 120, 112, 0.7),
+            0 0 50px rgba(176, 96, 96, 0.45),
+            0 0 90px rgba(140, 74, 66, 0.2);
+        }
+        65% {
+          opacity: 1;
+          text-shadow:
+            0 0 8px rgba(212, 146, 138, 0.95),
+            0 0 24px rgba(196, 120, 112, 0.7),
+            0 0 50px rgba(176, 96, 96, 0.45),
+            0 0 90px rgba(140, 74, 66, 0.2);
+        }
+        66% {
+          opacity: 0.7;
+          text-shadow: none;
+          color: var(--rose-mid);
+        }
+        67% {
+          opacity: 1;
+          text-shadow:
+            0 0 8px rgba(212, 146, 138, 0.95),
+            0 0 24px rgba(196, 120, 112, 0.7),
+            0 0 50px rgba(176, 96, 96, 0.45);
+        }
+        70% {
+          opacity: 1;
+          text-shadow:
+            0 0 8px rgba(212, 146, 138, 0.95),
+            0 0 24px rgba(196, 120, 112, 0.7),
+            0 0 50px rgba(176, 96, 96, 0.45),
+            0 0 90px rgba(140, 74, 66, 0.2);
+        }
+        100% {
+          opacity: 1;
+          text-shadow:
+            0 0 8px rgba(212, 146, 138, 0.95),
+            0 0 24px rgba(196, 120, 112, 0.7),
+            0 0 50px rgba(176, 96, 96, 0.45),
+            0 0 90px rgba(140, 74, 66, 0.2);
+        }
+      }
+      .neon-flicker {
+        animation: neonFlicker 5.5s ease-in-out infinite;
+      }
+
+      .hero-desc-wrap {
+        margin-bottom: 52px;
+        max-width: 440px;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.5s var(--ease-expo) 1.4s forwards;
+      }
+      .hero-desc {
+        font-family: var(--ff-mono);
+        font-size: clamp(0.75rem, 0.95vw, 0.88rem);
+        line-height: 1.9;
+        color: var(--text-body);
+        display: inline;
+        letter-spacing: 0.02em;
+      }
+      .typewriter-cursor {
+        display: inline-block;
+        width: 2px;
+        height: 1em;
+        background: var(--rose-mid);
+        margin-left: 2px;
+        vertical-align: text-bottom;
+        box-shadow: 0 0 8px rgba(196, 120, 112, 0.6);
+        animation: cursorBlink 0.85s step-end infinite;
+      }
+      @keyframes cursorBlink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        flex-wrap: wrap;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.9s var(--ease-expo) 1.55s forwards;
+      }
+
+      .hero-scroll {
+        position: absolute;
+        bottom: 48px;
+        left: clamp(24px, 6vw, 100px);
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        opacity: 0;
+        animation: fadeUp 0.9s var(--ease-expo) 1.8s forwards;
+      }
+      .hero-scroll-line {
+        width: 1px;
+        height: 48px;
+        background: linear-gradient(var(--rose-deep), transparent);
+        animation: scrollLine 2s ease-in-out infinite;
+      }
+      @keyframes scrollLine {
+        0% {
+          transform: scaleY(0);
+          transform-origin: top;
+          opacity: 0;
+        }
+        50% {
+          transform: scaleY(1);
+          transform-origin: top;
+          opacity: 1;
+        }
+        100% {
+          transform: scaleY(0);
+          transform-origin: bottom;
+          opacity: 0;
+        }
+      }
+      .hero-scroll span {
+        font-size: 0.62rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        writing-mode: vertical-rl;
+      }
+
+      .hero-right {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .hero-blob-wrap {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-blob {
+        width: min(500px, 88%);
+        height: min(600px, 78vh);
+        border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+        background: linear-gradient(
+          135deg,
+          var(--bg-rose-mid) 0%,
+          var(--bg-sand-mid) 45%,
+          var(--bg-elevated) 100%
+        );
+        border: 1px solid var(--border);
+        animation: blobMorph 10s ease-in-out infinite;
+        position: relative;
+        overflow: hidden;
+      }
+      /* Image inside blob — fills the shape, clips to morphing border-radius */
+      .hero-blob-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.88;
+        filter: brightness(0.9) saturate(1.05) contrast(1.03);
+        animation: blobImgDrift 14s ease-in-out infinite alternate;
+      }
+      @keyframes blobImgDrift {
+        0% {
+          transform: scale(1.08) translate(0px, 0px);
+        }
+        100% {
+          transform: scale(1.14) translate(-3%, -2%);
+        }
+      }
+      @keyframes blobMorph {
+        0%,
+        100% {
+          border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+        }
+        25% {
+          border-radius: 50% 50% 45% 55% / 55% 45% 60% 40%;
+        }
+        50% {
+          border-radius: 45% 55% 60% 40% / 40% 55% 50% 60%;
+        }
+        75% {
+          border-radius: 55% 45% 40% 60% / 60% 40% 55% 45%;
+        }
+      }
+      .hero-blob-inner {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          radial-gradient(
+            circle at 30% 35%,
+            rgba(196, 120, 112, 0.22) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at 70% 65%,
+            rgba(184, 144, 96, 0.15) 0%,
+            transparent 55%
+          );
+      }
+      .hero-blob-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        z-index: 2;
+      }
+      .hero-blob-text .big-num {
+        font-family: var(--ff-display);
+        font-size: clamp(5rem, 9vw, 8rem);
+        font-weight: 300;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        color: rgba(245, 235, 230, 0.22);
+        text-shadow: 0 2px 30px rgba(212, 146, 138, 0.3);
+      }
+      .hero-blob-text .big-sub {
+        font-size: 0.7rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: rgba(245, 235, 230, 0.5);
+      }
+      .hero-float-badge {
+        position: absolute;
+        bottom: 14%;
+        right: 8%;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border-hot);
+        padding: 18px 24px;
+        box-shadow: 0 20px 60px rgba(26, 14, 12, 0.6);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        opacity: 0;
+        animation: fadeUp 0.9s var(--ease-expo) 1.4s forwards;
+      }
+      .hero-float-badge .badge-num {
+        font-family: var(--ff-display);
+        font-size: 2rem;
+        font-weight: 600;
+        color: var(--rose-bright);
+        line-height: 1;
+        text-shadow: 0 0 16px rgba(212, 146, 138, 0.45);
+      }
+      .hero-float-badge .badge-text {
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--text-soft);
+      }
+      .hero-float-tag {
+        position: absolute;
+        top: 20%;
+        left: 6%;
+        background: var(--rose-bright);
+        padding: 10px 18px;
+        color: var(--bg-rose-deepest);
+        font-size: 0.68rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        font-weight: 700;
+        opacity: 0;
+        animation: fadeUp 0.9s var(--ease-expo) 1.5s forwards;
+        box-shadow: 0 4px 24px rgba(176, 96, 96, 0.35);
+      }
+
+      /* =============================================
+   PHILOSOPHY
+============================================= */
+      #philosophy {
+        padding: var(--pad-y) var(--pad-x);
+        background: var(--bg-sand-dark);
+        position: relative;
+      }
+      #philosophy::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 60% 60% at 90% 20%,
+          rgba(122, 92, 48, 0.25) 0%,
+          transparent 70%
+        );
+      }
+
+      .philosophy-grid {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .philosophy-left .label {
+        margin-bottom: 24px;
+      }
+      .philosophy-h2 {
+        font-family: var(--ff-display);
+        font-size: clamp(2.4rem, 4vw, 4.2rem);
+        font-weight: 300;
+        line-height: 1.1;
+        margin-bottom: 28px;
+        color: var(--text-bright);
+      }
+      .philosophy-h2 em {
+        font-style: italic;
+        font-family: var(--ff-italic);
+        color: var(--rose-bright);
+      }
+      .philosophy-p {
+        font-size: 0.95rem;
+        font-weight: 300;
+        line-height: 1.9;
+        color: var(--text-body);
+        margin-bottom: 24px;
+      }
+
+      .philosophy-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 48px;
+      }
+      .stat-item {
+        border-top: 1px solid var(--border-sand);
+        padding-top: 20px;
+      }
+      .stat-num {
+        font-family: var(--ff-display);
+        font-size: 2.6rem;
+        font-weight: 300;
+        color: var(--rose-bright);
+        line-height: 1;
+        margin-bottom: 6px;
+        text-shadow: 0 0 20px rgba(212, 146, 138, 0.3);
+      }
+      .stat-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--text-soft);
+      }
+
+      .philosophy-right {
+        position: relative;
+      }
+
+      /* =============================================
+   PHILOSOPHY IMAGE — animated
+============================================= */
+      .philosophy-img {
+        width: 100%;
+        aspect-ratio: 3/4;
+        background: linear-gradient(
+          160deg,
+          var(--bg-rose-mid) 0%,
+          var(--bg-elevated) 50%,
+          var(--bg-sand-mid) 100%
+        );
+        border: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .philosophy-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        filter: brightness(0.65) saturate(0.8) sepia(0.12);
+        transform: scale(1.06);
+        transition:
+          opacity 1.2s var(--ease-expo),
+          filter 1.2s var(--ease-expo),
+          transform 8s ease-in-out;
+      }
+      .philosophy-img.img-loaded img {
+        opacity: 0.7;
+        transform: scale(1);
+      }
+      /* slow ambient drift when loaded */
+      .philosophy-img.img-loaded img {
+        animation: imgDrift 14s ease-in-out infinite alternate;
+      }
+      @keyframes imgDrift {
+        0% {
+          transform: scale(1) translate(0, 0);
+        }
+        100% {
+          transform: scale(1.04) translate(-1%, -1.5%);
+        }
+      }
+      /* rose light sweep on hover */
+      .philosophy-img::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background: linear-gradient(
+          115deg,
+          transparent 30%,
+          rgba(212, 146, 138, 0.1) 50%,
+          transparent 70%
+        );
+        transform: translateX(-120%) skewX(-12deg);
+        transition: transform 0s;
+      }
+      .philosophy-img:hover::after {
+        transform: translateX(220%) skewX(-12deg);
+        transition: transform 0.8s var(--ease-expo);
+      }
+      .philosophy-img:hover img {
+        filter: brightness(0.85) saturate(1.1) sepia(0);
+        animation: none;
+        transform: scale(1.05);
+        transition:
+          filter 0.7s,
+          transform 0.9s var(--ease-expo);
+      }
+      .philosophy-img-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          transparent 50%,
+          rgba(26, 14, 12, 0.35) 100%
+        );
+        z-index: 1;
+      }
+      .philosophy-accent-box {
+        position: absolute;
+        top: -24px;
+        right: -24px;
+        width: 120px;
+        height: 120px;
+        background: var(--bg-sand-mid);
+        border: 1px solid var(--border-sand);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+      .philosophy-accent-box span:first-child {
+        font-family: var(--ff-display);
+        font-size: 2rem;
+        font-weight: 600;
+        color: var(--rose-bright);
+      }
+      .philosophy-accent-box span:last-child {
+        font-size: 0.6rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--text-soft);
+      }
+
+      /* =============================================
+   MARQUEE STRIP
+============================================= */
+      .exp-strip {
+        background: var(--bg-rose-mid);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 22px 0;
+        overflow: hidden;
+      }
+      .exp-track {
+        display: flex;
+        gap: 60px;
+        white-space: nowrap;
+        animation: stripScroll 22s linear infinite;
+      }
+      @keyframes stripScroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      .exp-strip:hover .exp-track {
+        animation-play-state: paused;
+      }
+      .exp-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-shrink: 0;
+      }
+      .exp-item-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--rose-pale);
+        box-shadow: 0 0 6px rgba(212, 146, 138, 0.6);
+      }
+      .exp-item span {
+        font-family: var(--ff-display);
+        font-size: 1rem;
+        font-weight: 300;
+        font-style: italic;
+        letter-spacing: 0.04em;
+        color: var(--text-body);
+      }
+
+      /* =============================================
+   DISCIPLINES
+============================================= */
+      #disciplines {
+        padding: var(--pad-y) var(--pad-x);
+        background: var(--bg-rose-deepest);
+        position: relative;
+        overflow: hidden;
+      }
+      #disciplines::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            ellipse 50% 55% at 5% 50%,
+            rgba(140, 74, 66, 0.15) 0%,
+            transparent 65%
+          ),
+          radial-gradient(
+            ellipse 40% 50% at 95% 30%,
+            rgba(122, 92, 48, 0.1) 0%,
+            transparent 65%
+          );
+      }
+
+      .disciplines-header {
+        max-width: var(--max-w);
+        margin: 0 auto 72px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+      .disciplines-h2 {
+        font-family: var(--ff-display);
+        font-size: clamp(2.4rem, 4vw, 4rem);
+        font-weight: 300;
+        color: var(--text-bright);
+        line-height: 1.1;
+        margin-top: 16px;
+      }
+      .disciplines-h2 em {
+        font-style: italic;
+        font-family: var(--ff-italic);
+        color: var(--rose-bright);
+      }
+
+      .disciplines-grid {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+      }
+      .discipline-card {
+        background: var(--bg-rose-dark);
+        border: 1px solid var(--border);
+        padding: 48px 36px;
+        position: relative;
+        overflow: hidden;
+        transition:
+          background 0.4s var(--ease-expo),
+          transform 0.4s var(--ease-expo),
+          border-color 0.3s;
+        display: flex;
+        flex-direction: column;
+      }
+      .discipline-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(196, 120, 112, 0.08) 0%,
+          rgba(184, 144, 96, 0.05) 100%
+        );
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      .discipline-card:hover {
+        background: var(--bg-rose-mid);
+        transform: translateY(-4px);
+        border-color: var(--rose-deep);
+      }
+      .discipline-card:hover::before {
+        opacity: 1;
+      }
+
+      .disc-num {
+        font-family: var(--ff-display);
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        color: var(--text-muted);
+        margin-bottom: 32px;
+      }
+      .disc-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 28px;
+        color: var(--rose-mid);
+        font-size: 1.4rem;
+        transition:
+          border-color 0.3s,
+          background 0.3s,
+          color 0.3s;
+      }
+      .discipline-card:hover .disc-icon {
+        border-color: var(--rose-bright);
+        background: rgba(212, 146, 138, 0.1);
+        color: var(--rose-bright);
+      }
+      .disc-name {
+        font-family: var(--ff-display);
+        font-size: 1.5rem;
+        font-weight: 300;
+        color: var(--text-bright);
+        margin-bottom: 14px;
+        line-height: 1.2;
+      }
+      .disc-desc {
+        font-size: 0.85rem;
+        font-weight: 300;
+        line-height: 1.8;
+        color: var(--text-soft);
+        flex: 1;
+      }
+      .disc-arrow {
+        margin-top: 32px;
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--rose-bright);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition:
+          opacity 0.3s,
+          transform 0.3s;
+      }
+      .discipline-card:hover .disc-arrow {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* =============================================
+   GALLERY — CSS columns layout (images end flush, rounded corners)
+============================================= */
+      #gallery {
+        padding: var(--pad-y) var(--pad-x);
+        background: var(--bg-sand-dark);
+        position: relative;
+      }
+      #gallery::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--sand-deep),
+          transparent
+        );
+      }
+
+      .gallery-header {
+        max-width: var(--max-w);
+        margin: 0 auto 56px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+      .gallery-h2 {
+        font-family: var(--ff-display);
+        font-size: clamp(2.4rem, 4vw, 3.8rem);
+        font-weight: 300;
+        color: var(--text-bright);
+        line-height: 1.1;
+        margin-top: 16px;
+      }
+      .gallery-h2 em {
+        font-style: italic;
+        font-family: var(--ff-italic);
+        color: var(--sand-bright);
+      }
+
+      /* 3-column CSS columns — images stack naturally, bottom edge aligns per-column */
+      .pinterest-grid {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        columns: 3;
+        column-gap: 12px;
+      }
+
+      /* ── base pin card ── */
+      .pin-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px; /* rounded corners */
+        border: 1px solid rgba(122, 92, 48, 0.12);
+        break-inside: avoid; /* never split across columns */
+        margin-bottom: 12px; /* gap between stacked cards */
+        display: block;
+        opacity: 0;
+        transform: translateY(28px) scale(0.96);
+        transition:
+          transform 0.55s var(--ease-expo),
+          box-shadow 0.55s,
+          border-color 0.4s,
+          opacity 0.6s var(--ease-expo);
+      }
+      .pin-item.pin-visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      /* hover lift */
+      .pin-item:hover {
+        transform: scale(1.02) translateY(-5px);
+        box-shadow:
+          0 20px 60px rgba(26, 14, 12, 0.7),
+          0 0 0 1px rgba(212, 146, 138, 0.2);
+        border-color: rgba(196, 120, 112, 0.4);
+        z-index: 2;
+      }
+
+      /* inner vignette glow */
+      .pin-item::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        border-radius: 16px;
+        box-shadow: inset 0 0 0px 0px rgba(212, 146, 138, 0);
+        transition: box-shadow 0.5s;
+      }
+      .pin-item:hover::before {
+        box-shadow: inset 0 0 36px 6px rgba(140, 74, 66, 0.3);
+      }
+
+      /* ── image fills the card naturally (no fixed height) ── */
+      .pin-item img {
+        width: 100%;
+        height: auto;
+        display: block;
+        filter: brightness(0.72) saturate(0.65) sepia(0.18);
+        border-radius: 16px;
+        transition:
+          filter 0.7s var(--ease-expo),
+          transform 0.8s var(--ease-expo);
+      }
+
+      /* ambient drift */
+      .pin-item.drift-a img {
+        animation: driftA 18s ease-in-out infinite alternate;
+      }
+      .pin-item.drift-b img {
+        animation: driftB 22s ease-in-out infinite alternate;
+      }
+      .pin-item.drift-c img {
+        animation: driftC 16s ease-in-out infinite alternate;
+      }
+      .pin-item.drift-d img {
+        animation: driftD 20s ease-in-out infinite alternate;
+      }
+
+      @keyframes driftA {
+        0% {
+          transform: scale(1.04) translate(0px, 0px);
+        }
+        100% {
+          transform: scale(1.08) translate(-3px, -2px);
+        }
+      }
+      @keyframes driftB {
+        0% {
+          transform: scale(1.04) translate(0px, 0px);
+        }
+        100% {
+          transform: scale(1.07) translate(2px, -3px);
+        }
+      }
+      @keyframes driftC {
+        0% {
+          transform: scale(1.05) translate(0px, 0px);
+        }
+        100% {
+          transform: scale(1.07) translate(-2px, 2px);
+        }
+      }
+      @keyframes driftD {
+        0% {
+          transform: scale(1.04) translate(0px, 0px);
+        }
+        100% {
+          transform: scale(1.06) translate(3px, 2px);
+        }
+      }
+
+      .pin-item:hover img {
+        filter: brightness(1) saturate(1.15) sepia(0);
+        transform: scale(1.06) !important;
+        animation-play-state: paused;
+      }
+
+      /* shimmer sweep */
+      .pin-item::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        background: linear-gradient(
+          108deg,
+          transparent 35%,
+          rgba(245, 235, 230, 0.1) 50%,
+          transparent 65%
+        );
+        transform: translateX(-130%) skewX(-8deg);
+        pointer-events: none;
+        opacity: 0;
+        border-radius: 16px;
+      }
+      .pin-item.pin-shimmer::after {
+        animation: pinShimmerOnce 0.9s var(--ease-expo) forwards;
+      }
+      @keyframes pinShimmerOnce {
+        0% {
+          opacity: 1;
+          transform: translateX(-130%) skewX(-8deg);
+        }
+        100% {
+          opacity: 0;
+          transform: translateX(230%) skewX(-8deg);
+        }
+      }
+
+      /* overlay */
+      .pin-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: linear-gradient(
+          180deg,
+          transparent 40%,
+          rgba(26, 14, 12, 0.88) 100%
+        );
+        opacity: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 20px 18px;
+        transform: translateY(6px);
+        transition:
+          opacity 0.45s var(--ease-expo),
+          transform 0.45s var(--ease-expo);
+        border-radius: 16px;
+      }
+      .pin-item:hover .pin-overlay {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .pin-label {
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--rose-pale);
+        font-family: var(--ff-body);
+        font-weight: 500;
+        transform: translateY(8px);
+        opacity: 0;
+        transition:
+          transform 0.4s var(--ease-expo) 0.05s,
+          opacity 0.4s 0.05s;
+      }
+      .pin-item:hover .pin-label {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .pin-sub {
+        font-size: 0.62rem;
+        color: var(--text-soft);
+        margin-top: 3px;
+        letter-spacing: 0.08em;
+        transform: translateY(8px);
+        opacity: 0;
+        transition:
+          transform 0.4s var(--ease-expo) 0.1s,
+          opacity 0.4s 0.1s;
+      }
+      .pin-item:hover .pin-sub {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      @media (max-width: 900px) {
+        .pinterest-grid {
+          columns: 2;
+        }
+      }
+      @media (max-width: 560px) {
+        .pinterest-grid {
+          columns: 2;
+          column-gap: 6px;
+        }
+        .pin-item {
+          margin-bottom: 6px;
+        }
+      }
+
+      /* =============================================
+   EXPERIENCE
+============================================= */
+      #experience {
+        padding: var(--pad-y) var(--pad-x);
+        background: var(--bg-rose-deep);
+        position: relative;
+      }
+      #experience::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--rose-deep),
+          transparent
+        );
+      }
+
+      .exp-grid {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: start;
+      }
+      .exp-h2 {
+        font-family: var(--ff-display);
+        font-size: clamp(2.4rem, 4vw, 4rem);
+        font-weight: 300;
+        line-height: 1.1;
+        margin-bottom: 28px;
+        color: var(--text-bright);
+      }
+      .exp-h2 em {
+        font-style: italic;
+        font-family: var(--ff-italic);
+        color: var(--rose-bright);
+      }
+      .exp-p {
+        font-size: 0.95rem;
+        font-weight: 300;
+        line-height: 1.9;
+        color: var(--text-body);
+        margin-bottom: 48px;
+      }
+
+      .amenities-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .amenity-item {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .amenity-item:nth-child(odd) {
+        border-right: 1px solid var(--border);
+        padding-right: 20px;
+      }
+      .amenity-icon {
+        color: var(--rose-bright);
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+      .amenity-text {
+        font-size: 0.85rem;
+        font-weight: 400;
+        color: var(--text-body);
+      }
+
+      .exp-large-card {
+        background: var(--bg-rose-mid);
+        border: 1px solid var(--border);
+        padding: 56px 48px;
+        position: relative;
+        overflow: hidden;
+      }
+      .exp-large-card::before {
+        content: "";
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(196, 120, 112, 0.1),
+          transparent 70%
+        );
+      }
+      .exp-large-card-label {
+        font-size: 0.68rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--text-soft);
+        margin-bottom: 20px;
+      }
+      .exp-large-card-title {
+        font-family: var(--ff-display);
+        font-size: 2.2rem;
+        font-weight: 300;
+        line-height: 1.15;
+        margin-bottom: 20px;
+        color: var(--text-bright);
+      }
+      .exp-large-card-title em {
+        font-style: italic;
+        color: var(--rose-bright);
+        font-family: var(--ff-italic);
+      }
+      .exp-large-card-p {
+        font-size: 0.9rem;
+        line-height: 1.8;
+        color: var(--text-body);
+        margin-bottom: 36px;
+      }
+
+      .hours-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .hours-row:last-child {
+        border-bottom: none;
+      }
+      .hours-day {
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-soft);
+      }
+      .hours-time {
+        font-family: var(--ff-display);
+        font-size: 0.95rem;
+        color: var(--text-bright);
+      }
+
+      .exp-mini-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .exp-mini-card {
+        background: var(--bg-rose-mid);
+        border: 1px solid var(--border);
+        padding: 20px;
+        text-align: center;
+        transition:
+          transform 0.3s var(--ease-expo),
+          box-shadow 0.3s,
+          border-color 0.3s;
+      }
+      .exp-mini-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 40px rgba(26, 14, 12, 0.4);
+        border-color: var(--rose-mid);
+      }
+      .exp-mini-num {
+        font-family: var(--ff-display);
+        font-size: 2.2rem;
+        font-weight: 300;
+        color: var(--rose-bright);
+        line-height: 1;
+        text-shadow: 0 0 20px rgba(212, 146, 138, 0.25);
+      }
+      .exp-mini-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text-soft);
+        margin-top: 6px;
+      }
+
+      /* =============================================
+   MEMBERSHIP
+============================================= */
+      #membership {
+        padding: var(--pad-y) var(--pad-x);
+        background: var(--bg-sand-mid);
+        position: relative;
+        overflow: hidden;
+      }
+      #membership::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--sand-deep),
+          transparent
+        );
+      }
+      #membership::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 40%;
+        height: 70%;
+        background: radial-gradient(
+          ellipse at bottom right,
+          rgba(196, 120, 112, 0.08) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .membership-header {
+        max-width: var(--max-w);
+        margin: 0 auto 72px;
+        text-align: center;
+      }
+      .membership-header .label {
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+      .membership-h2 {
+        font-family: var(--ff-display);
+        font-size: clamp(2.6rem, 4.5vw, 4.4rem);
+        font-weight: 300;
+        line-height: 1.05;
+        color: var(--text-bright);
+      }
+      .membership-h2 em {
+        font-style: italic;
+        font-family: var(--ff-italic);
+        color: var(--rose-bright);
+      }
+      .membership-sub {
+        font-size: 0.92rem;
+        color: var(--text-soft);
+        margin-top: 16px;
+        font-weight: 300;
+      }
+
+      .pricing-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin: 32px 0 64px;
+      }
+      .toggle-label {
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-soft);
+      }
+      .toggle-track {
+        width: 52px;
+        height: 28px;
+        border-radius: 14px;
+        background: var(--bg-rose-mid);
+        border: 1px solid var(--border);
+        position: relative;
+        cursor: pointer;
+        transition:
+          background 0.3s,
+          border-color 0.3s;
+      }
+      .toggle-track.active {
+        background: var(--rose-bright);
+        border-color: var(--rose-mid);
+      }
+      .toggle-thumb {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--text-bright);
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        transition: transform 0.3s var(--ease-back);
+        box-shadow: 0 2px 8px rgba(26, 14, 12, 0.4);
+      }
+      .toggle-track.active .toggle-thumb {
+        transform: translateX(24px);
+      }
+      .toggle-save {
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        background: var(--rose-bright);
+        color: var(--bg-rose-deepest);
+        padding: 4px 10px;
+        display: none;
+        font-weight: 700;
+      }
+      .toggle-track.active ~ .toggle-save {
+        display: block;
+      }
+
+      .plans-grid {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+        align-items: start;
+      }
+      .plan-card {
+        background: var(--bg-rose-dark);
+        border: 1px solid var(--border);
+        padding: 48px 36px;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.4s var(--ease-expo),
+          box-shadow 0.4s,
+          border-color 0.3s;
+      }
+      .plan-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 32px 80px rgba(26, 14, 12, 0.5);
+        border-color: var(--rose-mid);
+      }
+      .plan-card.featured {
+        background: var(--bg-rose-mid);
+        border-color: var(--rose-mid);
+        transform: scale(1.025);
+        box-shadow: 0 0 40px rgba(140, 74, 66, 0.25);
+      }
+      .plan-card.featured::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--rose-bright),
+          var(--sand-bright),
+          var(--rose-bright)
+        );
+      }
+      .plan-card.featured:hover {
+        transform: scale(1.025) translateY(-8px);
+      }
+
+      .plan-badge {
+        display: inline-block;
+        font-size: 0.6rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        background: rgba(212, 146, 138, 0.12);
+        color: var(--rose-bright);
+        border: 1px solid var(--border);
+        padding: 5px 12px;
+        margin-bottom: 28px;
+      }
+      .plan-card.featured .plan-badge {
+        background: rgba(212, 146, 138, 0.2);
+        color: var(--rose-pale);
+        border-color: var(--rose-mid);
+      }
+      .plan-name {
+        font-family: var(--ff-display);
+        font-size: 1.7rem;
+        font-weight: 300;
+        margin-bottom: 6px;
+        line-height: 1;
+        color: var(--text-bright);
+      }
+      .plan-tagline {
+        font-size: 0.78rem;
+        color: var(--text-soft);
+        margin-bottom: 32px;
+        font-weight: 300;
+      }
+      .plan-price {
+        display: flex;
+        align-items: baseline;
+        gap: 4px;
+        margin-bottom: 8px;
+      }
+      .plan-currency {
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: var(--text-soft);
+        margin-top: 8px;
+      }
+      .plan-amount {
+        font-family: var(--ff-display);
+        font-size: 3.8rem;
+        font-weight: 300;
+        line-height: 1;
+        color: var(--text-bright);
+      }
+      .plan-card.featured .plan-amount {
+        color: var(--rose-bright);
+        text-shadow: 0 0 24px rgba(212, 146, 138, 0.3);
+      }
+      .plan-period {
+        font-size: 0.78rem;
+        color: var(--text-soft);
+        align-self: flex-end;
+        margin-bottom: 6px;
+      }
+      .plan-annual {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        margin-bottom: 40px;
+      }
+      .plan-divider {
+        height: 1px;
+        background: var(--border);
+        margin-bottom: 32px;
+      }
+      .plan-features {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 44px;
+      }
+      .plan-features li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 0.85rem;
+        font-weight: 300;
+        line-height: 1.5;
+        color: var(--text-body);
+      }
+      .feat-check {
+        color: var(--rose-bright);
+        flex-shrink: 0;
+        font-size: 0.8rem;
+        margin-top: 2px;
+      }
+      .plan-cta {
+        width: 100%;
+        font-family: var(--ff-body);
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 600;
+        padding: 16px 24px;
+        transition: 0.35s var(--ease-expo);
+      }
+      .plan-cta.outline {
+        color: var(--rose-bright);
+        border: 1px solid var(--rose-deep);
+      }
+      .plan-cta.outline:hover {
+        background: var(--rose-bright);
+        color: var(--bg-rose-deepest);
+        border-color: var(--rose-bright);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(140, 74, 66, 0.35);
+      }
+      .plan-cta.solid {
+        background: var(--rose-bright);
+        color: var(--bg-rose-deepest);
+        box-shadow: 0 4px 20px rgba(176, 96, 96, 0.3);
+      }
+      .plan-cta.solid:hover {
+        background: var(--rose-pale);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 32px rgba(176, 96, 96, 0.45);
+      }
+      .plan-note {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        text-align: center;
+        margin-top: 16px;
+      }
+
+      /* =============================================
+   TESTIMONIALS
+============================================= */
+      #testimonials {
+        padding: var(--pad-y) var(--pad-x);
+        background: var(--bg-rose-deepest);
+        position: relative;
+        overflow: hidden;
+      }
+      #testimonials::after {
+        content: '"';
+        position: absolute;
+        top: -60px;
+        right: clamp(40px, 8vw, 120px);
+        font-family: var(--ff-display);
+        font-size: 30vw;
+        font-weight: 300;
+        color: rgba(140, 74, 66, 0.05);
+        line-height: 1;
+        pointer-events: none;
+      }
+      .testimonials-inner {
+        max-width: var(--max-w);
+        margin: 0 auto;
+      }
+      .testimonials-header {
+        margin-bottom: 64px;
+      }
+      .testimonials-h2 {
+        font-family: var(--ff-display);
+        font-size: clamp(2.4rem, 4vw, 4rem);
+        font-weight: 300;
+        color: var(--text-bright);
+        line-height: 1.1;
+        margin-top: 20px;
+      }
+      .testimonials-h2 em {
+        font-style: italic;
+        font-family: var(--ff-italic);
+        color: var(--rose-bright);
+      }
+      .testimonials-track-wrap {
+        overflow: hidden;
+      }
+      .testimonials-track {
+        display: flex;
+        gap: 24px;
+        transition: transform 0.7s var(--ease-expo);
+      }
+      .testimonial-card {
+        flex: 0 0 calc(50% - 12px);
+        background: var(--bg-rose-dark);
+        border: 1px solid var(--border);
+        padding: 40px;
+        transition: border-color 0.3s;
+      }
+      .testimonial-card:hover {
+        border-color: var(--rose-mid);
+      }
+      .t-quote {
+        font-family: var(--ff-display);
+        font-size: 1.05rem;
+        font-weight: 300;
+        font-style: italic;
+        line-height: 1.75;
+        color: var(--text-body);
+        margin-bottom: 32px;
+      }
+      .t-author {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .t-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--border-hot);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--ff-display);
+        font-size: 1rem;
+        color: var(--rose-bright);
+        background: rgba(196, 120, 112, 0.1);
+        flex-shrink: 0;
+      }
+      .t-name {
+        font-size: 0.85rem;
+        font-weight: 400;
+        color: var(--text-bright);
+      }
+      .t-role {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        letter-spacing: 0.1em;
+        margin-top: 3px;
+      }
+      .t-stars {
+        color: var(--sand-bright);
+        font-size: 0.75rem;
+        margin-bottom: 16px;
+        letter-spacing: 2px;
+      }
+      .testimonials-nav {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 40px;
+      }
+      .tNav-btn {
+        width: 48px;
+        height: 48px;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--rose-mid);
+        font-size: 1.1rem;
+        transition:
+          background 0.3s,
+          border-color 0.3s;
+        cursor: pointer;
+      }
+      .tNav-btn:hover {
+        background: rgba(196, 120, 112, 0.1);
+        border-color: var(--rose-mid);
+      }
+      .tNav-dots {
+        display: flex;
+        gap: 8px;
+      }
+      .tNav-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--border-hot);
+        transition:
+          background 0.3s,
+          transform 0.3s;
+      }
+      .tNav-dot.active {
+        background: var(--rose-bright);
+        transform: scale(1.4);
+      }
+
+      /* =============================================
+   CTA BAND
+============================================= */
+      #cta-band {
+        padding: var(--pad-y) var(--pad-x);
+        background: var(--bg-sand-dark);
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+        border-top: 1px solid var(--border-sand);
+      }
+      #cta-band::before {
+        content: "KYNETIC";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-family: var(--ff-display);
+        font-size: 20vw;
+        font-weight: 600;
+        color: rgba(122, 92, 48, 0.06);
+        white-space: nowrap;
+        pointer-events: none;
+        letter-spacing: 0.08em;
+      }
+      #cta-band::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 55% 75% at 50% 50%,
+          rgba(196, 120, 112, 0.06) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .cta-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      .cta-label {
+        color: var(--text-soft);
+        margin-bottom: 20px;
+      }
+      .cta-h2 {
+        font-family: var(--ff-display);
+        font-size: clamp(2.8rem, 6vw, 6rem);
+        font-weight: 300;
+        color: var(--text-bright);
+        line-height: 1;
+        margin-bottom: 24px;
+      }
+      .cta-h2 em {
+        font-style: italic;
+        font-family: var(--ff-italic);
+        color: var(--rose-bright);
+      }
+      .cta-p {
+        font-size: 0.95rem;
+        color: var(--text-body);
+        font-weight: 300;
+        margin-bottom: 48px;
+      }
+      .cta-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .btn-cta-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--ff-body);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--bg-rose-deepest);
+        background: var(--rose-bright);
+        padding: 17px 38px;
+        box-shadow: 0 4px 32px rgba(176, 96, 96, 0.4);
+        transition:
+          background 0.3s,
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .btn-cta-primary:hover {
+        background: var(--rose-pale);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 44px rgba(176, 96, 96, 0.5);
+      }
+      .btn-notify {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--ff-body);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--text-body);
+        background: none;
+        border-bottom: 1px solid var(--rose-deep);
+        padding-bottom: 4px;
+        transition:
+          color 0.3s,
+          gap 0.3s,
+          border-color 0.3s;
+      }
+      .btn-notify:hover {
+        color: var(--rose-bright);
+        gap: 16px;
+        border-color: var(--rose-bright);
+      }
+
+      /* =============================================
+   FOOTER
+============================================= */
+      footer {
+        background: var(--bg-rose-deepest);
+        padding: 80px var(--pad-x) 40px;
+        border-top: 1px solid var(--border);
+      }
+      .footer-top {
+        max-width: var(--max-w);
+        margin: 0 auto 60px;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 60px;
+      }
+      .footer-brand .nav-logo {
+        color: var(--text-bright);
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+        display: block;
+      }
+      .footer-brand p {
+        font-size: 0.85rem;
+        line-height: 1.8;
+        color: var(--text-muted);
+        font-weight: 300;
+        max-width: 260px;
+      }
+      .footer-social {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .social-link {
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        transition:
+          border-color 0.3s,
+          color 0.3s,
+          background 0.3s;
+      }
+      .social-link:hover {
+        border-color: var(--rose-mid);
+        color: var(--rose-bright);
+        background: rgba(196, 120, 112, 0.1);
+      }
+      .footer-col h4 {
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 24px;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .footer-col li a {
+        font-size: 0.85rem;
+        color: var(--text-soft);
+        font-weight: 300;
+        transition: color 0.3s;
+      }
+      .footer-col li a:hover {
+        color: var(--rose-bright);
+      }
+      .footer-bottom {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        border-top: 1px solid var(--border);
+        padding-top: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .footer-bottom p {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        font-weight: 300;
+      }
+
+      /* =============================================
+   JOIN MODAL
+============================================= */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9000;
+        background: rgba(26, 10, 8, 0.78);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s;
+      }
+      .modal-overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .modal {
+        background: var(--bg-rose-mid);
+        border: 1px solid var(--border-hot);
+        max-width: 520px;
+        width: 100%;
+        padding: clamp(36px, 6vw, 64px);
+        position: relative;
+        overflow: hidden;
+        transform: translateY(30px) scale(0.97);
+        transition: transform 0.5s var(--ease-expo);
+        box-shadow: 0 40px 100px rgba(26, 10, 8, 0.7);
+      }
+      .modal-overlay.open .modal {
+        transform: translateY(0) scale(1);
+      }
+      .modal::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--rose-bright),
+          var(--sand-bright),
+          var(--rose-bright)
+        );
+      }
+      .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-soft);
+        font-size: 1.1rem;
+        border: 1px solid var(--border);
+        transition:
+          border-color 0.3s,
+          color 0.3s;
+        cursor: pointer;
+      }
+      .modal-close:hover {
+        border-color: var(--rose-bright);
+        color: var(--rose-bright);
+      }
+      .modal-label {
+        margin-bottom: 16px;
+      }
+      .modal-h2 {
+        font-family: var(--ff-display);
+        font-size: 2.2rem;
+        font-weight: 300;
+        line-height: 1.1;
+        margin-bottom: 8px;
+        color: var(--text-bright);
+      }
+      .modal-h2 em {
+        font-style: italic;
+        font-family: var(--ff-italic);
+        color: var(--rose-bright);
+        text-shadow: 0 0 16px rgba(212, 146, 138, 0.4);
+      }
+      .modal-p {
+        font-size: 0.88rem;
+        color: var(--text-soft);
+        font-weight: 300;
+        line-height: 1.7;
+        margin-bottom: 32px;
+      }
+      .modal-form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .form-group label {
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--text-soft);
+        font-weight: 500;
+      }
+      .form-group input,
+      .form-group select {
+        font-family: var(--ff-body);
+        font-size: 0.9rem;
+        font-weight: 300;
+        color: var(--text-bright);
+        background: var(--bg-rose-dark);
+        border: 1px solid var(--border);
+        padding: 14px 16px;
+        outline: none;
+        transition: border-color 0.3s;
+        -webkit-appearance: none;
+      }
+      .form-group input:focus,
+      .form-group select:focus {
+        border-color: var(--rose-bright);
+      }
+      .form-group input::placeholder {
+        color: var(--text-muted);
+      }
+      .form-group select option {
+        background: var(--bg-rose-dark);
+        color: var(--text-bright);
+      }
+      .modal-submit {
+        width: 100%;
+        padding: 16px;
+        background: var(--rose-bright);
+        color: var(--bg-rose-deepest);
+        font-family: var(--ff-body);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-top: 8px;
+        transition:
+          background 0.3s,
+          transform 0.3s;
+        box-shadow: 0 4px 24px rgba(176, 96, 96, 0.3);
+        cursor: pointer;
+      }
+      .modal-submit:hover {
+        background: var(--rose-pale);
+        transform: translateY(-2px);
+      }
+      .modal-success {
+        text-align: center;
+        padding: 40px 0;
+        display: none;
+      }
+      .modal-success .success-icon {
+        font-size: 2.4rem;
+        margin-bottom: 16px;
+        color: var(--rose-bright);
+      }
+      .modal-success h3 {
+        font-family: var(--ff-display);
+        font-size: 1.8rem;
+        font-weight: 300;
+        margin-bottom: 8px;
+        color: var(--text-bright);
+      }
+      .modal-success p {
+        font-size: 0.88rem;
+        color: var(--text-soft);
+      }
+
+      /* NOTIFY MODAL */
+      .notify-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9100;
+        background: rgba(26, 10, 8, 0.82);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s;
+      }
+      .notify-overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .notify-modal {
+        background: var(--bg-sand-mid);
+        border: 1px solid var(--border-sand);
+        max-width: 420px;
+        width: 100%;
+        padding: 48px 40px;
+        position: relative;
+        transform: translateY(20px) scale(0.98);
+        transition: transform 0.5s var(--ease-expo);
+        box-shadow: 0 40px 100px rgba(26, 14, 12, 0.7);
+      }
+      .notify-overlay.open .notify-modal {
+        transform: translateY(0) scale(1);
+      }
+      .notify-modal::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--sand-bright),
+          var(--rose-bright)
+        );
+      }
+      .notify-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-soft);
+        border: 1px solid var(--border-sand);
+        transition:
+          border-color 0.3s,
+          color 0.3s;
+        cursor: pointer;
+      }
+      .notify-close:hover {
+        border-color: var(--rose-mid);
+        color: var(--rose-bright);
+      }
+      .notify-eyebrow {
+        font-size: 0.65rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--sand-bright);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .notify-eyebrow::before {
+        content: "";
+        width: 18px;
+        height: 1px;
+        background: var(--sand-bright);
+        display: block;
+      }
+      .notify-h2 {
+        font-family: var(--ff-display);
+        font-size: 2.1rem;
+        font-weight: 300;
+        line-height: 1.1;
+        margin-bottom: 12px;
+        color: var(--text-bright);
+      }
+      .notify-h2 em {
+        font-style: italic;
+        font-family: var(--ff-italic);
+        color: var(--rose-bright);
+      }
+      .notify-p {
+        font-size: 0.85rem;
+        color: var(--text-soft);
+        margin-bottom: 28px;
+        line-height: 1.7;
+      }
+      .notify-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .notify-input {
+        font-family: var(--ff-body);
+        font-size: 0.9rem;
+        font-weight: 300;
+        color: var(--text-bright);
+        background: var(--bg-sand-dark);
+        border: 1px solid var(--border-sand);
+        padding: 14px 16px;
+        outline: none;
+        transition: border-color 0.3s;
+      }
+      .notify-input:focus {
+        border-color: var(--rose-mid);
+      }
+      .notify-input::placeholder {
+        color: var(--text-muted);
+      }
+      .notify-submit {
+        padding: 14px;
+        background: var(--rose-bright);
+        color: var(--bg-rose-deepest);
+        font-family: var(--ff-body);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        transition:
+          background 0.3s,
+          transform 0.3s;
+        cursor: pointer;
+      }
+      .notify-submit:hover {
+        background: var(--rose-pale);
+        transform: translateY(-1px);
+      }
+      .notify-note {
+        font-size: 0.68rem;
+        color: var(--text-muted);
+        text-align: center;
+        margin-top: 4px;
+      }
+      .notify-success {
+        text-align: center;
+        display: none;
+        padding: 20px 0;
+      }
+      .notify-success-icon {
+        font-size: 2rem;
+        color: var(--rose-bright);
+        margin-bottom: 12px;
+      }
+      .notify-success h3 {
+        font-family: var(--ff-display);
+        font-size: 1.5rem;
+        font-weight: 300;
+        color: var(--text-bright);
+      }
+      .notify-success p {
+        font-size: 0.82rem;
+        color: var(--text-soft);
+        margin-top: 8px;
+      }
+
+      /* =============================================
+   ANIMATIONS
+============================================= */
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes slideUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20% {
+          transform: translateX(-6px);
+        }
+        40% {
+          transform: translateX(6px);
+        }
+        60% {
+          transform: translateX(-4px);
+        }
+        80% {
+          transform: translateX(4px);
+        }
+      }
+
+      /* =============================================
+   RESPONSIVE
+============================================= */
+      @media (max-width: 1024px) {
+        #hero {
+          grid-template-columns: 1fr;
+          min-height: auto;
+        }
+        .hero-right {
+          height: 50vw;
+          min-height: 360px;
+        }
+        .hero-left {
+          padding-top: 110px;
+          padding-bottom: 60px;
+        }
+        .hero-scroll {
+          display: none;
+        }
+        .philosophy-grid,
+        .exp-grid {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+        .philosophy-accent-box {
+          display: none;
+        }
+        .disciplines-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .plans-grid {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .plan-card.featured {
+          transform: none;
+        }
+        .plan-card.featured:hover {
+          transform: translateY(-8px);
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+          gap: 40px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .nav-cta {
+          display: none;
+        }
+        .testimonial-card {
+          flex: 0 0 100%;
+        }
+      }
+      @media (max-width: 640px) {
+        :root {
+          --pad-x: 20px;
+        }
+        .disciplines-grid {
+          grid-template-columns: 1fr;
+        }
+        .philosophy-stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .amenities-list {
+          grid-template-columns: 1fr;
+        }
+        .amenity-item:nth-child(odd) {
+          border-right: none;
+          padding-right: 0;
+        }
+        .exp-mini-cards {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer-top {
+          grid-template-columns: 1fr;
+        }
+        .cta-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .hero-actions {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- CURSOR — tiny rose circle -->
+    <div class="cursor" id="cursor"><div class="cursor-dot"></div></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- MOBILE NAV -->
+    <div
+      class="mobile-nav"
+      id="mobileNav"
+      role="dialog"
+      aria-label="Mobile navigation"
+    >
+      <a
+        href="#disciplines"
+        onclick="
+          scrollToSection('disciplines');
+          closeMobileNav();
+        "
+        >Training</a
+      >
+      <a
+        href="#gallery"
+        onclick="
+          scrollToSection('gallery');
+          closeMobileNav();
+        "
+        >The Gym</a
+      >
+      <a
+        href="#experience"
+        onclick="
+          scrollToSection('experience');
+          closeMobileNav();
+        "
+        >Experience</a
+      >
+      <a
+        href="#membership"
+        onclick="
+          scrollToSection('membership');
+          closeMobileNav();
+        "
+        >Membership</a
+      >
+      <a
+        href="#testimonials"
+        onclick="
+          scrollToSection('testimonials');
+          closeMobileNav();
+        "
+        >Members</a
+      >
+      <button
+        class="btn-primary"
+        onclick="
+          openModal();
+          closeMobileNav();
+        "
+        style="margin-top: 16px"
+      >
+        <span>Join Kynetic ›</span>
+      </button>
+    </div>
+
+    <!-- NAV -->
+    <nav id="mainNav" role="navigation" aria-label="Main navigation">
+      <a
+        href="#"
+        class="nav-logo"
+        onclick="
+          scrollToSection('hero');
+          return false;
+        "
+        >KYN<em>etic</em></a
+      >
+      <ul class="nav-links">
+        <li>
+          <a
+            href="#disciplines"
+            onclick="
+              scrollToSection('disciplines');
+              return false;
+            "
+            >Training</a
+          >
+        </li>
+        <li>
+          <a
+            href="#gallery"
+            onclick="
+              scrollToSection('gallery');
+              return false;
+            "
+            >The Gym</a
+          >
+        </li>
+        <li>
+          <a
+            href="#experience"
+            onclick="
+              scrollToSection('experience');
+              return false;
+            "
+            >Experience</a
+          >
+        </li>
+        <li>
+          <a
+            href="#membership"
+            onclick="
+              scrollToSection('membership');
+              return false;
+            "
+            >Membership</a
+          >
+        </li>
+        <li>
+          <a
+            href="#testimonials"
+            onclick="
+              scrollToSection('testimonials');
+              return false;
+            "
+            >Members</a
+          >
+        </li>
+      </ul>
+      <div class="nav-right">
+        <button class="nav-cta" onclick="openModal()">Join Now</button>
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" aria-label="Hero section">
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <div class="hero-eyebrow-pip" aria-hidden="true"></div>
+          <span>Women's Only Gym — Est. 2024</span>
+        </div>
+        <h1 class="hero-h1" aria-label="Move with Purpose. Train with grace.">
+          <span class="line">Move with</span>
+          <span class="line" id="neonLine">Purpose.</span>
+          <span class="line">Train with grace.</span>
+        </h1>
+        <div class="hero-desc-wrap">
+          <p class="hero-desc" id="typewriterText" aria-live="polite"></p>
+          <span
+            class="typewriter-cursor"
+            id="twCursor"
+            aria-hidden="true"
+          ></span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="openModal()">
+            <span>Start Your Journey ›</span>
+          </button>
+          <button class="btn-ghost" onclick="scrollToSection('disciplines')">
+            Explore training ↓
+          </button>
+        </div>
+      </div>
+      <div class="hero-right" aria-hidden="true">
+        <div class="hero-blob-wrap">
+          <div class="hero-blob">
+            <img
+              class="hero-blob-img"
+              src="fit_women2.jpg"
+              alt=""
+              aria-hidden="true"
+            />
+            <div class="hero-blob-inner"></div>
+            <div class="hero-blob-text">
+              <div class="big-num">6+</div>
+              <div class="big-sub">Programs</div>
+            </div>
+          </div>
+          <div class="hero-float-badge">
+            <span class="badge-num">500+</span>
+            <span class="badge-text">Active Members</span>
+          </div>
+          <div class="hero-float-tag">Women Only</div>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">
+        <div class="hero-scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="exp-strip" aria-hidden="true">
+      <div class="exp-track">
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>Strength Training</span>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>Aerial Yoga</span>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>Pilates Reformer</span>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>Calisthenics</span>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>Barre Fusion</span>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>Breathwork</span>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>Balance Flow</span>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>HIIT Circuits</span>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>Strength Training</span>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>Aerial Yoga</span>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>Pilates Reformer</span>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>Calisthenics</span>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>Barre Fusion</span>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>Breathwork</span>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>Balance Flow</span>
+        </div>
+        <div class="exp-item">
+          <div class="exp-item-dot"></div>
+          <span>HIIT Circuits</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHILOSOPHY -->
+    <section id="philosophy" aria-labelledby="philosophy-heading">
+      <div class="philosophy-grid">
+        <div class="philosophy-left reveal">
+          <span class="label">Our Philosophy</span>
+          <h2 class="philosophy-h2" id="philosophy-heading">
+            Every body is<br />a <em>different story.</em><br />We honour all of
+            them.
+          </h2>
+          <p class="philosophy-p">
+            Kynetic was built from one belief: women deserve a gym that trains
+            them as whole people. Not a programme. Not a template. A real,
+            powerful space designed around how women actually move, push their
+            limits, and grow stronger.
+          </p>
+          <p class="philosophy-p">
+            From the weight floor to the flow mat, every session is intentional,
+            every class is coached, and every member belongs here.
+          </p>
+          <button class="btn-ghost" onclick="scrollToSection('membership')">
+            Explore membership ›
+          </button>
+          <div class="philosophy-stats reveal reveal-delay-2">
+            <div class="stat-item">
+              <div class="stat-num">6+</div>
+              <div class="stat-label">Programs</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">500+</div>
+              <div class="stat-label">Members</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">4.9★</div>
+              <div class="stat-label">Avg. Rating</div>
+            </div>
+          </div>
+        </div>
+        <div class="philosophy-right reveal reveal-delay-2">
+          <div
+            class="philosophy-img"
+            id="philosophyImg"
+            role="img"
+            aria-label="Women training at Kynetic gym"
+          >
+            <img
+              src="fit woman.webp"
+              alt="Women strength training"
+              loading="lazy"
+            />
+            <div class="philosophy-img-overlay"></div>
+          </div>
+          <div class="philosophy-accent-box" aria-hidden="true">
+            <span>2024</span><span>Est.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCIPLINES -->
+    <section id="disciplines" aria-labelledby="disciplines-heading">
+      <div class="disciplines-header reveal">
+        <div>
+          <span class="label">What We Offer</span>
+          <h2 class="disciplines-h2" id="disciplines-heading">
+            Six paths to your <em>strongest self</em>
+          </h2>
+        </div>
+        <button
+          class="btn-ghost"
+          style="color: var(--text-soft); border-color: var(--text-muted)"
+          onclick="scrollToSection('membership')"
+        >
+          See all classes ›
+        </button>
+      </div>
+      <div class="disciplines-grid">
+        <article class="discipline-card reveal">
+          <div class="disc-num">01</div>
+          <div class="disc-icon" aria-hidden="true">◈</div>
+          <h3 class="disc-name">Strength<br />Training</h3>
+          <p class="disc-desc">
+            Progressive resistance training designed around female physiology.
+            Build lean muscle, increase bone density, and find out what your
+            body is truly capable of — with coaches who actually get it.
+          </p>
+          <div class="disc-arrow" aria-hidden="true">Explore ›</div>
+        </article>
+        <article class="discipline-card reveal reveal-delay-1">
+          <div class="disc-num">02</div>
+          <div class="disc-icon" aria-hidden="true">◎</div>
+          <h3 class="disc-name">Cardio<br />& HIIT</h3>
+          <p class="disc-desc">
+            High-energy formats — dance cardio, HIIT circuits, and rhythm-based
+            classes — built to push your limits and your mood at the same time.
+            No boring treadmill sessions here.
+          </p>
+          <div class="disc-arrow" aria-hidden="true">Explore ›</div>
+        </article>
+        <article class="discipline-card reveal reveal-delay-2">
+          <div class="disc-num">03</div>
+          <div class="disc-icon" aria-hidden="true">⊛</div>
+          <h3 class="disc-name">Flexibility<br />& Mobility</h3>
+          <p class="disc-desc">
+            Deep stretch, yin yoga, and fascial release work that unlocks range
+            of motion, reduces injury risk, and helps your body recover faster
+            between hard sessions.
+          </p>
+          <div class="disc-arrow" aria-hidden="true">Explore ›</div>
+        </article>
+        <article class="discipline-card reveal">
+          <div class="disc-num">04</div>
+          <div class="disc-icon" aria-hidden="true">⊕</div>
+          <h3 class="disc-name">Pilates<br />& Barre</h3>
+          <p class="disc-desc">
+            Reformer Pilates, barre fusion, and core-focused training. Build the
+            deep stability that powers everything else you do — on the gym floor
+            and beyond.
+          </p>
+          <div class="disc-arrow" aria-hidden="true">Explore ›</div>
+        </article>
+        <article class="discipline-card reveal reveal-delay-1">
+          <div class="disc-num">05</div>
+          <div class="disc-icon" aria-hidden="true">⊗</div>
+          <h3 class="disc-name">Calisthenics</h3>
+          <p class="disc-desc">
+            Bodyweight mastery — from fundamentals to handstands and pull-up
+            progressions. Pure, functional strength that travels with you
+            everywhere. No machine required.
+          </p>
+          <div class="disc-arrow" aria-hidden="true">Explore ›</div>
+        </article>
+        <article class="discipline-card reveal reveal-delay-2">
+          <div class="disc-num">06</div>
+          <div class="disc-icon" aria-hidden="true">◉</div>
+          <h3 class="disc-name">Mind &<br />Recovery</h3>
+          <p class="disc-desc">
+            Guided meditation, breathwork, and somatic sessions. Recovery is
+            training. A calm, focused mind is the foundation of every great
+            lift, every breakthrough, every PR.
+          </p>
+          <div class="disc-arrow" aria-hidden="true">Explore ›</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PINTEREST-STYLE GALLERY — drift classes applied per card -->
+    <section id="gallery" aria-labelledby="gallery-heading">
+      <div class="gallery-header reveal">
+        <div>
+          <span class="label">The Gym</span>
+          <h2 class="gallery-h2" id="gallery-heading">
+            Built for the <em>serious woman.</em>
+          </h2>
+        </div>
+        <button
+          class="btn-ghost"
+          style="color: var(--text-soft); border-color: var(--text-muted)"
+          onclick="scrollToSection('experience')"
+        >
+          Full tour ›
+        </button>
+      </div>
+      <div class="pinterest-grid">
+        <div class="pin-item drift-a">
+          <img src="weight_floor.jpg" alt="Weight floor" loading="lazy" />
+          <div class="pin-overlay">
+            <div class="pin-label">Weight Floor</div>
+            <div class="pin-sub">Free weights & racks</div>
+          </div>
+        </div>
+        <div class="pin-item drift-c">
+          <img src="cardio_zone.jpg" alt="Cardio area" loading="lazy" />
+          <div class="pin-overlay">
+            <div class="pin-label">Cardio Zone</div>
+            <div class="pin-sub">High-energy circuits</div>
+          </div>
+        </div>
+        <div class="pin-item drift-b">
+          <img src="gym_interior.jpg" alt="Gym interior" loading="lazy" />
+          <div class="pin-overlay">
+            <div class="pin-label">Training Floor</div>
+            <div class="pin-sub">Designed for performance</div>
+          </div>
+        </div>
+
+        <div class="pin-item drift-d">
+          <img src="pilates.jpg" alt="Pilates reformer" loading="lazy" />
+          <div class="pin-overlay">
+            <div class="pin-label">Reformer Studio</div>
+            <div class="pin-sub">Pilates & precision</div>
+          </div>
+        </div>
+        <div class="pin-item drift-a">
+          <img src="stretch.jpg" alt="Stretching lounge" loading="lazy" />
+          <div class="pin-overlay">
+            <div class="pin-label">Stretch Lounge</div>
+            <div class="pin-sub">Recovery & mobility</div>
+          </div>
+        </div>
+        <div class="pin-item drift-b">
+          <img src="sauna.jpg" alt="Sauna room" loading="lazy" />
+          <div class="pin-overlay">
+            <div class="pin-label">Infrared Sauna</div>
+            <div class="pin-sub">Heat & recovery</div>
+          </div>
+        </div>
+
+        <div class="pin-item drift-c">
+          <img src="strength2.jpg" alt="Women lifting weights" loading="lazy" />
+          <div class="pin-overlay">
+            <div class="pin-label">Strength Zone</div>
+            <div class="pin-sub">Lift heavy. Lift often.</div>
+          </div>
+        </div>
+        <div class="pin-item drift-d">
+          <img src="yoga.jpg" alt="Yoga class" loading="lazy" />
+          <div class="pin-overlay">
+            <div class="pin-label">Flow Studio</div>
+            <div class="pin-sub">Yoga & breathwork</div>
+          </div>
+        </div>
+        <div class="pin-item drift-a">
+          <img src="mem_lounge.webp" alt="Members lounge" loading="lazy" />
+          <div class="pin-overlay">
+            <div class="pin-label">Members Lounge</div>
+            <div class="pin-sub">Community space</div>
+          </div>
+        </div>
+
+        <div class="pin-item drift-b">
+          <img src="calisthenics.webp" alt="Calisthenics rig" loading="lazy" />
+          <div class="pin-overlay">
+            <div class="pin-label">Calisthenics Rig</div>
+            <div class="pin-sub">Pull-up bars & rings</div>
+          </div>
+        </div>
+        <div class="pin-item drift-c">
+          <img src="cold_plunge.jpg" alt="Cold plunge" loading="lazy" />
+          <div class="pin-overlay">
+            <div class="pin-label">Cold Plunge</div>
+            <div class="pin-sub">Cold therapy</div>
+          </div>
+        </div>
+        <div class="pin-item drift-d">
+          <img src="private_suite.jpg" alt="Changing rooms" loading="lazy" />
+          <div class="pin-overlay">
+            <div class="pin-label">Private Suites</div>
+            <div class="pin-sub">Luxury changing rooms</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" aria-labelledby="experience-heading">
+      <div class="exp-grid container">
+        <div class="exp-left reveal">
+          <div class="exp-large-card">
+            <div class="exp-large-card-label">Gym Hours</div>
+            <h3 class="exp-large-card-title">
+              Open when<br /><em>you need us.</em>
+            </h3>
+            <p class="exp-large-card-p">
+              Early risers, lunchtime lifters, and evening grinders — there's
+              always a session waiting for you. No excuses. Just results.
+            </p>
+            <div>
+              <div class="hours-row">
+                <span class="hours-day">Mon – Fri</span
+                ><span class="hours-time">6:00 AM – 9:30 PM</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-day">Saturday</span
+                ><span class="hours-time">7:00 AM – 8:00 PM</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-day">Sunday</span
+                ><span class="hours-time">8:00 AM – 6:00 PM</span>
+              </div>
+            </div>
+          </div>
+          <div class="exp-mini-cards">
+            <div class="exp-mini-card reveal reveal-delay-1">
+              <div class="exp-mini-num">40+</div>
+              <div class="exp-mini-label">Classes / Week</div>
+            </div>
+            <div class="exp-mini-card reveal reveal-delay-2">
+              <div class="exp-mini-num">12</div>
+              <div class="exp-mini-label">Certified Coaches</div>
+            </div>
+          </div>
+        </div>
+        <div class="exp-right reveal reveal-delay-2">
+          <span class="label">The Kynetic Experience</span>
+          <h2 class="exp-h2" id="experience-heading">
+            A gym <em>designed<br />to feel different.</em>
+          </h2>
+          <p class="exp-p">
+            From the moment you walk through the door, Kynetic hits differently.
+            Real equipment, smart layout, private changing suites, and a vibe
+            that makes you actually want to show up — every single day.
+          </p>
+          <div class="amenities-list" role="list">
+            <div class="amenity-item" role="listitem">
+              <span class="amenity-icon" aria-hidden="true">✦</span
+              ><span class="amenity-text">Private luxury changing rooms</span>
+            </div>
+            <div class="amenity-item" role="listitem">
+              <span class="amenity-icon" aria-hidden="true">✦</span
+              ><span class="amenity-text">Premium towel & product service</span>
+            </div>
+            <div class="amenity-item" role="listitem">
+              <span class="amenity-icon" aria-hidden="true">✦</span
+              ><span class="amenity-text">Infrared sauna access</span>
+            </div>
+            <div class="amenity-item" role="listitem">
+              <span class="amenity-icon" aria-hidden="true">✦</span
+              ><span class="amenity-text">Cold plunge & recovery lounge</span>
+            </div>
+            <div class="amenity-item" role="listitem">
+              <span class="amenity-icon" aria-hidden="true">✦</span
+              ><span class="amenity-text">Reformer Pilates machines</span>
+            </div>
+            <div class="amenity-item" role="listitem">
+              <span class="amenity-icon" aria-hidden="true">✦</span
+              ><span class="amenity-text">Nutrition & wellness bar</span>
+            </div>
+            <div class="amenity-item" role="listitem">
+              <span class="amenity-icon" aria-hidden="true">✦</span
+              ><span class="amenity-text">In-app class booking</span>
+            </div>
+            <div class="amenity-item" role="listitem">
+              <span class="amenity-icon" aria-hidden="true">✦</span
+              ><span class="amenity-text">Free guest pass / month</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBERSHIP -->
+    <section id="membership" aria-labelledby="membership-heading">
+      <div class="membership-header reveal">
+        <span class="label">Membership Plans</span>
+        <h2 class="membership-h2" id="membership-heading">
+          Invest in your<br /><em>most important asset.</em>
+        </h2>
+        <p class="membership-sub">
+          No lock-in contracts. Pause anytime. Cancel with 30 days' notice.
+        </p>
+        <div
+          class="pricing-toggle"
+          role="group"
+          aria-label="Billing frequency toggle"
+        >
+          <span class="toggle-label">Monthly</span>
+          <div
+            class="toggle-track"
+            id="toggleTrack"
+            role="switch"
+            aria-checked="false"
+            tabindex="0"
+            onclick="toggleBilling()"
+            aria-label="Switch to annual billing"
+          >
+            <div class="toggle-thumb"></div>
+          </div>
+          <span class="toggle-label">Annual</span>
+          <span class="toggle-save">Save 20%</span>
+        </div>
+      </div>
+      <div class="plans-grid">
+        <div class="plan-card reveal">
+          <div class="plan-badge">Essentials</div>
+          <h3 class="plan-name">Move</h3>
+          <p class="plan-tagline">For the woman starting her journey</p>
+          <div class="plan-price">
+            <span class="plan-currency">$</span
+            ><span class="plan-amount" data-monthly="89" data-annual="71"
+              >89</span
+            ><span class="plan-period">/ mo</span>
+          </div>
+          <div class="plan-annual" id="ann-1">Billed monthly</div>
+          <div class="plan-divider"></div>
+          <ul class="plan-features" aria-label="Move plan features">
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>8 classes per
+              month
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>Access to 3
+              programs
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>App booking &
+              scheduling
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>Locker & towel
+              service
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>Community
+              events access
+            </li>
+          </ul>
+          <button class="plan-cta outline" onclick="openModal()">
+            Get Started
+          </button>
+          <p class="plan-note">No joining fee. Cancel anytime.</p>
+        </div>
+        <div
+          class="plan-card featured reveal reveal-delay-1"
+          aria-label="Most popular plan"
+        >
+          <div class="plan-badge">Most Popular</div>
+          <h3 class="plan-name">Flow</h3>
+          <p class="plan-tagline">For the committed, consistent woman</p>
+          <div class="plan-price">
+            <span class="plan-currency">$</span
+            ><span class="plan-amount" data-monthly="149" data-annual="119"
+              >149</span
+            ><span class="plan-period">/ mo</span>
+          </div>
+          <div class="plan-annual" id="ann-2">Billed monthly</div>
+          <div class="plan-divider"></div>
+          <ul class="plan-features" aria-label="Flow plan features">
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>Unlimited
+              classes
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>All 6 programs
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>Infrared sauna
+              access
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>1 guest pass /
+              month
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>Priority class
+              booking
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>Nutrition &
+              wellness bar
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>Recovery
+              lounge access
+            </li>
+          </ul>
+          <button class="plan-cta solid" onclick="openModal()">
+            Join Flow
+          </button>
+          <p class="plan-note">Our most loved membership.</p>
+        </div>
+        <div class="plan-card reveal reveal-delay-2">
+          <div class="plan-badge">Premium</div>
+          <h3 class="plan-name">Elevate</h3>
+          <p class="plan-tagline">The complete Kynetic experience</p>
+          <div class="plan-price">
+            <span class="plan-currency">$</span
+            ><span class="plan-amount" data-monthly="229" data-annual="183"
+              >229</span
+            ><span class="plan-period">/ mo</span>
+          </div>
+          <div class="plan-annual" id="ann-3">Billed monthly</div>
+          <div class="plan-divider"></div>
+          <ul class="plan-features" aria-label="Elevate plan features">
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>Everything in
+              Flow
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>2 PT sessions
+              / month
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>Quarterly body
+              assessment
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>2 guest passes
+              / month
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>Exclusive
+              member events
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>Locker storage
+              included
+            </li>
+            <li>
+              <span class="feat-check" aria-hidden="true">✦</span>Concierge
+              class planning
+            </li>
+          </ul>
+          <button class="plan-cta outline" onclick="openModal()">
+            Get Elevate
+          </button>
+          <p class="plan-note">Limited spots available.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="testimonials-inner">
+        <div class="testimonials-header reveal">
+          <span class="label">Member Stories</span>
+          <h2 class="testimonials-h2" id="testimonials-heading">
+            Real women.<br /><em>Real results.</em>
+          </h2>
+        </div>
+        <div
+          class="testimonials-track-wrap"
+          role="region"
+          aria-label="Member testimonials"
+        >
+          <div class="testimonials-track" id="tTrack">
+            <div class="testimonial-card" role="article">
+              <div class="t-stars" aria-label="5 star rating">★★★★★</div>
+              <p class="t-quote">
+                "I've tried every gym in the city. Kynetic is the first place
+                that actually made me feel like I belong. The training, the
+                community, the space — it's unlike anything else. I've never
+                been more consistent."
+              </p>
+              <div class="t-author">
+                <div class="t-avatar" aria-hidden="true">S</div>
+                <div>
+                  <div class="t-name">Sophia R.</div>
+                  <div class="t-role">Flow Member · 14 months</div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card" role="article">
+              <div class="t-stars" aria-label="5 star rating">★★★★★</div>
+              <p class="t-quote">
+                "The Pilates and breathwork combination changed my posture, my
+                stress levels, and honestly my whole relationship with my body.
+                I came for the workouts and stayed for the community."
+              </p>
+              <div class="t-author">
+                <div class="t-avatar" aria-hidden="true">A</div>
+                <div>
+                  <div class="t-name">Amara D.</div>
+                  <div class="t-role">Elevate Member · 8 months</div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card" role="article">
+              <div class="t-stars" aria-label="5 star rating">★★★★★</div>
+              <p class="t-quote">
+                "As someone intimidated by weights my whole life, Kynetic gave
+                me the confidence to start. Three months in and I'm deadlifting
+                more than I ever thought possible. The coaches are exceptional."
+              </p>
+              <div class="t-author">
+                <div class="t-avatar" aria-hidden="true">N</div>
+                <div>
+                  <div class="t-name">Nadia K.</div>
+                  <div class="t-role">Move Member · 3 months</div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card" role="article">
+              <div class="t-stars" aria-label="5 star rating">★★★★★</div>
+              <p class="t-quote">
+                "The recovery lounge and sauna alone are worth the membership.
+                But the calisthenics classes? Absolute game-changer. I'm doing
+                things I never imagined at 38."
+              </p>
+              <div class="t-author">
+                <div class="t-avatar" aria-hidden="true">L</div>
+                <div>
+                  <div class="t-name">Leila M.</div>
+                  <div class="t-role">Flow Member · 11 months</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonials-nav">
+          <button
+            class="tNav-btn"
+            onclick="slideTestimonials(-1)"
+            aria-label="Previous"
+          >
+            ‹
+          </button>
+          <button
+            class="tNav-btn"
+            onclick="slideTestimonials(1)"
+            aria-label="Next"
+          >
+            ›
+          </button>
+          <div class="tNav-dots" role="tablist">
+            <div class="tNav-dot active" role="tab" aria-selected="true"></div>
+            <div class="tNav-dot" role="tab" aria-selected="false"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <section id="cta-band" aria-labelledby="cta-heading">
+      <div class="cta-inner reveal">
+        <span class="label cta-label">Ready?</span>
+        <h2 class="cta-h2" id="cta-heading">
+          Your strongest<br /><em>chapter starts here.</em>
+        </h2>
+        <p class="cta-p">
+          First class is on us. Come in, train, and see why Kynetic feels
+          different from the moment you walk through the door.
+        </p>
+        <div class="cta-actions">
+          <button class="btn-cta-primary" onclick="openModal()">
+            Claim Free Class ›
+          </button>
+          <button class="btn-notify" onclick="openNotify()">
+            Notify me of new classes ›
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a
+            href="#"
+            class="nav-logo"
+            onclick="
+              scrollToSection('hero');
+              return false;
+            "
+            >KYN<em>etic</em></a
+          >
+          <p>
+            A women's-only gym where strength is built, limits are broken, and
+            every member belongs. Join us and discover what your body is truly
+            capable of.
+          </p>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="Instagram">IG</a>
+            <a href="#" class="social-link" aria-label="TikTok">TK</a>
+            <a href="#" class="social-link" aria-label="Pinterest">PT</a>
+            <a href="#" class="social-link" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Training</h4>
+          <ul>
+            <li>
+              <a
+                href="#"
+                onclick="
+                  scrollToSection('disciplines');
+                  return false;
+                "
+                >Programs</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                onclick="
+                  scrollToSection('gallery');
+                  return false;
+                "
+                >The Gym</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                onclick="
+                  scrollToSection('experience');
+                  return false;
+                "
+                >Amenities</a
+              >
+            </li>
+            <li>
+              <a
+                href="#"
+                onclick="
+                  scrollToSection('membership');
+                  return false;
+                "
+                >Membership</a
+              >
+            </li>
+            <li><a href="#">Gift Cards</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Partners</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit</h4>
+          <ul>
+            <li><a href="#">12 Blossom Lane, Studio 1</a></li>
+            <li><a href="#">hello@kynetic.studio</a></li>
+            <li><a href="#">+1 (555) 248 0192</a></li>
+            <li><a href="#">Book a Tour</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Kynetic. Women's Gym. All rights reserved.</p>
+        <p>Privacy Policy · Terms of Service · Cookie Policy</p>
+      </div>
+    </footer>
+
+    <!-- JOIN MODAL -->
+    <div
+      class="modal-overlay"
+      id="modalOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-heading"
+      onclick="handleOverlayClick(event)"
+    >
+      <div class="modal">
+        <div id="modalTop">
+          <button class="modal-close" onclick="closeModal()" aria-label="Close">
+            ✕
+          </button>
+          <span class="label modal-label">Join Kynetic</span>
+          <h2 class="modal-h2" id="modal-heading">
+            Begin your<br /><em>free first class.</em>
+          </h2>
+          <p class="modal-p">
+            No commitment. Just show up and train. Spots are limited so we keep
+            classes tight and personal.
+          </p>
+          <div class="modal-form">
+            <div class="form-group">
+              <label for="modal-name">Your Name</label
+              ><input
+                type="text"
+                id="modal-name"
+                placeholder="First & Last Name"
+                autocomplete="name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="modal-email">Email Address</label
+              ><input
+                type="email"
+                id="modal-email"
+                placeholder="you@example.com"
+                autocomplete="email"
+              />
+            </div>
+            <div class="form-group">
+              <label for="modal-interest">I'm most interested in</label>
+              <select id="modal-interest">
+                <option value="" disabled selected>Select a program</option>
+                <option>Strength Training</option>
+                <option>Cardio & HIIT</option>
+                <option>Flexibility & Mobility</option>
+                <option>Pilates & Barre</option>
+                <option>Calisthenics</option>
+                <option>Mind & Recovery</option>
+                <option>A mix of everything</option>
+              </select>
+            </div>
+            <button class="modal-submit" onclick="submitModal()">
+              <span>Claim My Free Class ›</span>
+            </button>
+          </div>
+        </div>
+        <div class="modal-success" id="modalSuccess" aria-live="polite">
+          <div class="success-icon">✦</div>
+          <h3>You're in.</h3>
+          <p>We'll be in touch within 24 hours to confirm your first class.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTIFY MODAL -->
+    <div
+      class="notify-overlay"
+      id="notifyOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="notify-heading"
+      onclick="handleNotifyOverlayClick(event)"
+    >
+      <div class="notify-modal">
+        <button class="notify-close" onclick="closeNotify()" aria-label="Close">
+          ✕
+        </button>
+        <div id="notifyTop">
+          <div class="notify-eyebrow">New Classes</div>
+          <h2 class="notify-h2" id="notify-heading">
+            Stay in the <em>loop.</em>
+          </h2>
+          <p class="notify-p">
+            Drop your email and we'll ping you whenever new classes or limited
+            spots open up. No spam — just the good stuff.
+          </p>
+          <div class="notify-form">
+            <input
+              type="email"
+              class="notify-input"
+              id="notify-email"
+              placeholder="your@email.com"
+              autocomplete="email"
+              aria-label="Email for notifications"
+            />
+            <button class="notify-submit" onclick="submitNotify()">
+              Notify Me ›
+            </button>
+            <p class="notify-note">Unsubscribe anytime.</p>
+          </div>
+        </div>
+        <div class="notify-success" id="notifySuccess" aria-live="polite">
+          <div class="notify-success-icon">✦</div>
+          <h3>Done.</h3>
+          <p>You'll be first to know. Watch your inbox.</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* =============================================
+   CUSTOM CURSOR — tiny rose circle
+============================================= */
+      const cursor = document.getElementById("cursor");
+      const cursorRing = document.getElementById("cursorRing");
+      let mx = 0,
+        my = 0,
+        rx = 0,
+        ry = 0;
+
+      document.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        cursor.style.left = mx + "px";
+        cursor.style.top = my + "px";
+      });
+
+      // click flash
+      document.addEventListener("mousedown", () => {
+        document.body.classList.add("cursor-click");
+        setTimeout(() => document.body.classList.remove("cursor-click"), 180);
+      });
+
+      // trailing ring RAF
+      (function animRing() {
+        rx += (mx - rx) * 0.12;
+        ry += (my - ry) * 0.12;
+        cursorRing.style.left = rx + "px";
+        cursorRing.style.top = ry + "px";
+        requestAnimationFrame(animRing);
+      })();
+
+      // hover class
+      document
+        .querySelectorAll(
+          'a, button, [role="switch"], .pin-item, .discipline-card, .plan-card, .testimonial-card',
+        )
+        .forEach((el) => {
+          el.addEventListener("mouseenter", () =>
+            document.body.classList.add("cursor-hover"),
+          );
+          el.addEventListener("mouseleave", () =>
+            document.body.classList.remove("cursor-hover"),
+          );
+        });
+
+      /* =============================================
+   SMOOTH SCROLL — single source of truth
+============================================= */
+      function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const navH = 72;
+        const top = el.getBoundingClientRect().top + window.scrollY - navH;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+
+      /* =============================================
+   NAV scroll class
+============================================= */
+      window.addEventListener("scroll", () => {
+        document
+          .getElementById("mainNav")
+          .classList.toggle("scrolled", window.scrollY > 60);
+      });
+
+      /* =============================================
+   HAMBURGER
+============================================= */
+      const hamburger = document.getElementById("hamburger");
+      const mobileNav = document.getElementById("mobileNav");
+      let mobileOpen = false;
+      hamburger.addEventListener("click", () => {
+        mobileOpen = !mobileOpen;
+        mobileNav.classList.toggle("open", mobileOpen);
+        hamburger.setAttribute("aria-expanded", mobileOpen);
+        const s = hamburger.querySelectorAll("span");
+        if (mobileOpen) {
+          s[0].style.transform = "translateY(6.5px) rotate(45deg)";
+          s[1].style.opacity = "0";
+          s[2].style.transform = "translateY(-6.5px) rotate(-45deg)";
+        } else {
+          s.forEach((x) => {
+            x.style.transform = "";
+            x.style.opacity = "";
+          });
+        }
+      });
+      function closeMobileNav() {
+        mobileOpen = false;
+        mobileNav.classList.remove("open");
+        hamburger.setAttribute("aria-expanded", "false");
+        hamburger.querySelectorAll("span").forEach((x) => {
+          x.style.transform = "";
+          x.style.opacity = "";
+        });
+      }
+
+      /* =============================================
+   PARTICLES
+============================================= */
+      const canvas = document.getElementById("particles");
+      const ctx = canvas.getContext("2d");
+      const heroSection = document.getElementById("hero");
+      let W,
+        H,
+        parts = [];
+      function resizeCanvas() {
+        W = canvas.width = heroSection.offsetWidth;
+        H = canvas.height = heroSection.offsetHeight;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        initParticles();
+      });
+      const PCOLS = [
+        "rgba(196,120,112,",
+        "rgba(184,144,96,",
+        "rgba(212,146,138,",
+        "rgba(160,120,64,",
+        "rgba(232,189,184,",
+      ];
+      class Particle {
+        constructor() {
+          this.reset(true);
+        }
+        reset(init) {
+          this.x = Math.random() * W;
+          this.y = init ? Math.random() * H : H + 10;
+          this.r = Math.random() * 2 + 0.4;
+          this.vx = (Math.random() - 0.5) * 0.25;
+          this.vy = -(Math.random() * 0.35 + 0.12);
+          this.op = Math.random() * 0.35 + 0.08;
+          this.c = PCOLS[Math.floor(Math.random() * PCOLS.length)];
+          this.life = Math.random() * 200 + 100;
+          this.age = init ? Math.random() * this.life : 0;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          this.age++;
+          this.opacity = this.op * Math.sin((this.age / this.life) * Math.PI);
+          if (this.age >= this.life || this.y < -10) this.reset(false);
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+          ctx.fillStyle = this.c + this.opacity + ")";
+          ctx.fill();
+        }
+      }
+      function initParticles() {
+        parts = [];
+        for (let i = 0; i < 60; i++) parts.push(new Particle());
+      }
+      initParticles();
+      (function ap() {
+        ctx.clearRect(0, 0, W, H);
+        parts.forEach((p) => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(ap);
+      })();
+
+      /* =============================================
+   NEON FLICKER
+============================================= */
+      setTimeout(() => {
+        document.getElementById("neonLine").classList.add("neon-flicker");
+      }, 1900);
+
+      /* =============================================
+   TYPEWRITER
+============================================= */
+      const twEl = document.getElementById("typewriterText");
+      const fullText =
+        "A women's-only gym where strength meets strategy. Kynetic is built for women who train hard, recover smart, and refuse to settle — in the gym or anywhere else.";
+      let ti = 0;
+      setTimeout(() => {
+        (function type() {
+          if (ti < fullText.length) {
+            twEl.textContent = fullText.slice(0, ti + 1);
+            ti++;
+            const ch = fullText[ti - 1];
+            const d = [".", "—", ",", "!", "?"].includes(ch)
+              ? 115
+              : Math.random() * 28 + 24;
+            setTimeout(type, d);
+          }
+        })();
+      }, 1600);
+
+      /* =============================================
+   REVEAL ON SCROLL
+============================================= */
+      const revEls = document.querySelectorAll(".reveal");
+      const ro = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              ro.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.08 },
+      );
+      revEls.forEach((el) => ro.observe(el));
+
+      /* =============================================
+   PHILOSOPHY IMAGE — load-in transition
+============================================= */
+      const philImg = document.getElementById("philosophyImg");
+      const philImgEl = philImg.querySelector("img");
+      philImgEl.addEventListener("load", () =>
+        philImg.classList.add("img-loaded"),
+      );
+      if (philImgEl.complete) philImg.classList.add("img-loaded");
+
+      /* =============================================
+   GALLERY PINS — staggered entrance + shimmer
+============================================= */
+      const pinItems = document.querySelectorAll(".pin-item");
+      const pinObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const pin = entry.target;
+              const idx = Array.from(pinItems).indexOf(pin);
+              setTimeout(() => {
+                pin.classList.add("pin-visible");
+                // fire shimmer shortly after card appears
+                setTimeout(() => {
+                  pin.classList.add("pin-shimmer");
+                  // remove so it can't re-fire unintentionally
+                  setTimeout(() => pin.classList.remove("pin-shimmer"), 1200);
+                }, 200);
+              }, idx * 70);
+              pinObserver.unobserve(pin);
+            }
+          });
+        },
+        { threshold: 0.05 },
+      );
+      pinItems.forEach((p) => pinObserver.observe(p));
+
+      /* =============================================
+   PRICING TOGGLE
+============================================= */
+      let isAnnual = false;
+      function toggleBilling() {
+        isAnnual = !isAnnual;
+        const t = document.getElementById("toggleTrack");
+        t.classList.toggle("active", isAnnual);
+        t.setAttribute("aria-checked", isAnnual);
+        document.querySelectorAll(".plan-amount").forEach((el) => {
+          el.textContent = isAnnual ? el.dataset.annual : el.dataset.monthly;
+        });
+        ["ann-1", "ann-2", "ann-3"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el)
+            el.textContent = isAnnual
+              ? "Billed annually (save 20%)"
+              : "Billed monthly";
+        });
+      }
+
+      /* =============================================
+   TESTIMONIALS SLIDER
+============================================= */
+      let tIdx = 0;
+      const tTrack = document.getElementById("tTrack");
+      const tDots = document.querySelectorAll(".tNav-dot");
+      const tCards = document.querySelectorAll(".testimonial-card");
+      const tPairs = Math.ceil(tCards.length / 2);
+      function slideTestimonials(dir) {
+        tIdx = (tIdx + dir + tPairs) % tPairs;
+        const cw = tCards[0].offsetWidth + 24;
+        const mob = window.innerWidth < 768;
+        tTrack.style.transform = `translateX(-${tIdx * (mob ? cw : cw * 2)}px)`;
+        tDots.forEach((d, i) => {
+          d.classList.toggle("active", i === tIdx);
+          d.setAttribute("aria-selected", i === tIdx);
+        });
+      }
+
+      /* =============================================
+   JOIN MODAL
+============================================= */
+      function openModal() {
+        document.getElementById("modalOverlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+        setTimeout(() => document.getElementById("modal-name").focus(), 100);
+      }
+      function closeModal() {
+        document.getElementById("modalOverlay").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function handleOverlayClick(e) {
+        if (e.target === document.getElementById("modalOverlay")) closeModal();
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeModal();
+          closeNotify();
+        }
+      });
+      function submitModal() {
+        const n = document.getElementById("modal-name").value.trim();
+        const em = document.getElementById("modal-email").value.trim();
+        const int = document.getElementById("modal-interest").value;
+        if (!n || !em || !int) {
+          const f = document.querySelector(".modal-form");
+          f.style.animation = "none";
+          void f.offsetHeight;
+          f.style.animation = "shake 0.4s ease";
+          return;
+        }
+        document.getElementById("modalTop").style.display = "none";
+        document.getElementById("modalSuccess").style.display = "block";
+        setTimeout(() => closeModal(), 3200);
+      }
+
+      /* =============================================
+   NOTIFY MODAL
+============================================= */
+      function openNotify() {
+        document.getElementById("notifyOverlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+        setTimeout(() => document.getElementById("notify-email").focus(), 100);
+      }
+      function closeNotify() {
+        document.getElementById("notifyOverlay").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function handleNotifyOverlayClick(e) {
+        if (e.target === document.getElementById("notifyOverlay"))
+          closeNotify();
+      }
+      function submitNotify() {
+        const em = document.getElementById("notify-email").value.trim();
+        if (!em || !em.includes("@")) {
+          const i = document.getElementById("notify-email");
+          i.style.animation = "none";
+          void i.offsetHeight;
+          i.style.animation = "shake 0.4s ease";
+          return;
+        }
+        document.getElementById("notifyTop").style.display = "none";
+        document.getElementById("notifySuccess").style.display = "block";
+        setTimeout(() => closeNotify(), 2800);
+      }
+    </script>
+  </body>
+</html>
